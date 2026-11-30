@@ -16,6 +16,7 @@ The ebikebuy.com website: plain HTML pages, no build step. Render publishes this
 | `learn/` | Plain-English articles (generated from `data/learn.json`) |
 | `garage.html` | My garage: bikes, service log, reminders, saved checks, stored on the rider's phone (`js/garage-store.js`) |
 | `florida-ebike-laws.html` | Florida e-bike laws |
+| `shop/` | **Shop app** (staff only, sign-in required): repair tickets, estimates, stock, bike passports. Setup in `shop/README.md` |
 | `about.html`, `policies.html` | About/contact, and shipping/warranty/privacy/terms |
 
 ## Editing the diagnose questions
@@ -51,4 +52,4 @@ That writes `error-codes/*.html` and the error-code section of `sitemap.xml`. Th
 node tests/run.js
 ```
 
-No install needed (just Node). It checks the diagnose flows and the error-code data (every code has a maker source and date, and the pages are up to date), scans every page for unsafe advice, and confirms every internal link and sitemap entry points at a real page.
+No install needed (just Node). It also checks the shop app's rules (see `shop/README.md`). It checks the diagnose flows and the error-code data (every code has a maker source and date, and the pages are up to date), scans every page for unsafe advice, and confirms every internal link and sitemap entry points at a real page.
