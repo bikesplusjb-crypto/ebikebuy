@@ -16,15 +16,18 @@ Data lives in **Supabase** (database and sign-in). Each shop's records are walle
 
 ## One-time setup (about 20 minutes)
 
+> **Already done for Bikes Plus (Nov 30, 2026):** the Supabase project `ebikebuy-passport` exists, files 001, 002 and 004 have been run, the security test passed 52/52 on it, and `config.js` is filled in. Only step 4 (sign-in URLs) is left. Steps 1–3 are kept here for setting up a fresh project.
+
 ### 1. Create the Supabase project
 1. Go to **supabase.com**, sign in, and click **New project**. Name it `ebikebuy-passport`, pick a strong database password (keep it in your password manager; it never goes in any file) and choose the **East US** region.
 2. Wait for it to finish setting up.
 
-### 2. Create the tables (run 3 files, in order)
+### 2. Create the tables (run 4 files, in this order: 001, 002, 004, then the 003 test)
 1. In Supabase, open **SQL Editor** (left menu) → **New query**.
 2. Open `shop/sql/001_schema_rls.sql` on GitHub, click **Raw**, select all, copy, paste into the editor, and press **Run**. You should see "Success. No rows returned."
 3. New query again. Do the same with `shop/sql/002_build28.sql`. Again "Success".
-4. New query again. Do the same with `shop/sql/003_rls_tests.sql`. This is the security test. The top row should say **"52 passed, 0 failed"** and every row below should say PASS. It cleans up after itself; nothing is left in your database.
+4. New query again. Do the same with `shop/sql/004_tighten_permissions.sql` (removes access to a few internal functions; Supabase's security check asks for this).
+5. New query again. Do the same with `shop/sql/003_rls_tests.sql`. This is the security test. The top row should say **"52 passed, 0 failed"** and every row below should say PASS. It cleans up after itself; nothing is left in your database.
 
    If anything says FAIL, stop and send me the screenshot.
 
@@ -77,7 +80,7 @@ Any USB scanner that acts like a keyboard works. Click the dashed **Scan QR here
 ```
 node tests/run.js
 ```
-This covers the existing site checks plus the shop app's rules: money math, that the status rules match the database, the double-deduction guard, scanner parsing, search, CSV safety, and no secret keys in browser files. The database security test is `sql/003_rls_tests.sql` (step 2.4).
+This covers the existing site checks plus the shop app's rules: money math, that the status rules match the database, the double-deduction guard, scanner parsing, search, CSV safety, and no secret keys in browser files. The database security test is `sql/003_rls_tests.sql` (step 2.5).
 
 ## Rolling back
 - **The web page:** in Render, open the site → **Events/Deploys** → pick the previous deploy → **Rollback**. Then revert the commit on GitHub too, or the next commit brings the change back.
@@ -93,6 +96,7 @@ This covers the existing site checks plus the shop app's rules: money math, that
 | `sql/001_schema_rls.sql` | Build 27 tables (run first) |
 | `sql/002_build28.sql` | Build 28: all new tables, rules, security and functions |
 | `sql/003_rls_tests.sql` | Security and rules test, 52 checks, leaves nothing behind |
+| `sql/004_tighten_permissions.sql` | Removes API access to internal functions (run after 002) |
 | `PILOT_TEST_CHECKLIST.md` | Counter test plan before real customers |
 | `DEPLOY.md` | Hosting notes (Render; Netlify alternative) |
 | `CHANGELOG.md` | What changed |

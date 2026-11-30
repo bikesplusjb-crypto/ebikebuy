@@ -1,5 +1,11 @@
 # Changelog
 
+## Build 28: connected to Supabase (2026-11-30)
+- New Supabase project `ebikebuy-passport` (Card Gauge org, us-east-1). Ran 001 and 002, plus new `004_tighten_permissions.sql` after Supabase's security advisor flagged that signed-out users could call `rls_auto_enable()`.
+- `sql/003_rls_tests.sql` on the real project: **52 passed, 0 failed**, nothing left behind. A follow-up smoke test after 004 passed too.
+- `config.js` now points at the project, using the publishable key (public by design).
+- Remaining advisor notes are intended: signed-in users can call the app's functions, and each one checks shop membership.
+
 ## Build 28: first full shop app (2026-11-30)
 Moved into the ebikebuy repo at `shop/` so Render publishes it with the site.
 
@@ -30,7 +36,7 @@ Moved into the ebikebuy repo at `shop/` so Render publishes it with the site.
 **Tests**
 - `sql/003_rls_tests.sql`: 52 security and rules checks across two shops, plus signed-out access. Rolls everything back.
 - `tests/run.js` → "Shop app" section: money math, status rules match the database, double-deduction guard, scanner, search, CSV, no secret keys.
-- Checked before handover against a local Postgres with Supabase-style roles and RLS, in headless Chrome: 58 click-through checks across all 12 acceptance tests. **Not yet run against your real Supabase project**: README step 2.4 does that.
+- Checked before handover against a local Postgres with Supabase-style roles and RLS, in headless Chrome: 58 click-through checks across all 12 acceptance tests. Run against the real Supabase project on Nov 30, 2026 (see entry above).
 
 ## Build 27
 Supabase starter: sign-in, shop creation, customers, bikes, tickets, first RLS policies.
